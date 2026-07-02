@@ -1,0 +1,6 @@
+{
+  "eval_id": 1,
+  "eval_name": "Gemma-4-12B-it-MTP-GGUF",
+  "prompt": "Evaluate the lemonade benchmark JSON files in /home/cody/ai/benchmarks/.claude/skills/eval_benchmarks-workspace/iteration-1/eval-Gemma-4-12B/fixture/ and write the optimization report as optimize-Gemma-4-12B-it-MTP-GGUF.md inside that folder, matching the format of the existing optimization notes in the project.",
+  "assertions": []
+}

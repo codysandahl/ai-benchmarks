@@ -1,0 +1,221 @@
+{
+  "metadata": {
+    "skill_name": "eval_benchmarks",
+    "skill_path": "/home/cody/ai/benchmarks/.claude/skills/eval_benchmarks",
+    "timestamp": "2026-07-01T19:11:11.150530Z",
+    "evals_run": [
+      1
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "eval_name": "Gemma-4-12B-it-MTP-GGUF",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 12,
+        "failed": 0,
+        "total": 12,
+        "time_seconds": 29.2,
+        "tokens": 22109,
+        "tool_calls": 3,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Report file exists",
+          "passed": true,
+          "evidence": "/home/cody/ai/benchmarks/.claude/skills/eval_benchmarks-workspace/iteration-1/eval-Gemma-4-12B/fixture/optimize-Gemma-4-12B-it-MTP-GGUF.md"
+        },
+        {
+          "text": "Title uses correct model name",
+          "passed": true,
+          "evidence": "# Optimization notes: Gemma-4-12B-it-MTP-GGUF"
+        },
+        {
+          "text": "Has final recommended settings section",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Has spec-draft-n-max section",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Has context-size section",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Has cache-type-k q8_0 section",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Has batch/micro-batch sweep section",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Has MTP vs baseline section",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Contains at least 6 markdown tables",
+          "passed": true,
+          "evidence": "found 7 tables"
+        },
+        {
+          "text": "Has recommendation bullets",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Lists benchmark files in footer",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Contains numerical findings",
+          "passed": true,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "Gemma-4-12B-it-MTP-GGUF",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 12,
+        "failed": 0,
+        "total": 12,
+        "time_seconds": 177.7,
+        "tokens": 60112,
+        "tool_calls": 14,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Report file exists",
+          "passed": true,
+          "evidence": "/home/cody/ai/benchmarks/.claude/skills/eval_benchmarks-workspace/iteration-1/eval-Gemma-4-12B/without_skill/outputs/optimize-Gemma-4-12B-it-MTP-GGUF.md"
+        },
+        {
+          "text": "Title uses correct model name",
+          "passed": true,
+          "evidence": "# Optimization notes: Gemma-4-12B-it-MTP-GGUF"
+        },
+        {
+          "text": "Has final recommended settings section",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Has spec-draft-n-max section",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Has context-size section",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Has cache-type-k q8_0 section",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Has batch/micro-batch sweep section",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Has MTP vs baseline section",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Contains at least 6 markdown tables",
+          "passed": true,
+          "evidence": "found 7 tables"
+        },
+        {
+          "text": "Has recommendation bullets",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Lists benchmark files in footer",
+          "passed": true,
+          "evidence": ""
+        },
+        {
+          "text": "Contains numerical findings",
+          "passed": true,
+          "evidence": ""
+        }
+      ]
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 29.2,
+        "stddev": 0.0,
+        "min": 29.2,
+        "max": 29.2
+      },
+      "tokens": {
+        "mean": 22109,
+        "stddev": 0.0,
+        "min": 22109,
+        "max": 22109
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 177.7,
+        "stddev": 0.0,
+        "min": 177.7,
+        "max": 177.7
+      },
+      "tokens": {
+        "mean": 60112,
+        "stddev": 0.0,
+        "min": 60112,
+        "max": 60112
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.00",
+      "time_seconds": "-148.5",
+      "tokens": "-38003"
+    }
+  },
+  "notes": [
+    "Both configurations produced complete reports with all sections, so pass_rate is tied at 100%.",
+    "With-skill run was much faster and used fewer tokens because it used the bundled generate_report.py script.",
+    "The with-skill output closely matches the existing project Markdown style and structure."
+  ]
+}

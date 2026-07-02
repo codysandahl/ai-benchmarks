@@ -1,0 +1,70 @@
+{
+  "expectations": [
+    {
+      "text": "Report file exists",
+      "passed": true,
+      "evidence": "/home/cody/ai/benchmarks/.claude/skills/eval_benchmarks-workspace/iteration-1/eval-Gemma-4-12B/without_skill/outputs/optimize-Gemma-4-12B-it-MTP-GGUF.md"
+    },
+    {
+      "text": "Title uses correct model name",
+      "passed": true,
+      "evidence": "# Optimization notes: Gemma-4-12B-it-MTP-GGUF"
+    },
+    {
+      "text": "Has final recommended settings section",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Has spec-draft-n-max section",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Has context-size section",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Has cache-type-k q8_0 section",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Has batch/micro-batch sweep section",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Has MTP vs baseline section",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Contains at least 6 markdown tables",
+      "passed": true,
+      "evidence": "found 7 tables"
+    },
+    {
+      "text": "Has recommendation bullets",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Lists benchmark files in footer",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "text": "Contains numerical findings",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "total": 12,
+    "pass_rate": 1.0
+  }
+}

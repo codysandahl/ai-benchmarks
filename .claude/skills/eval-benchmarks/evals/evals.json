@@ -1,0 +1,12 @@
+{
+  "skill_name": "eval_benchmarks",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Evaluate the lemonade benchmark JSON files in /home/cody/ai/benchmarks/.claude/skills/eval_benchmarks-workspace/iteration-1/eval-Gemma-4-12B/fixture/ and write the optimization report as optimize-Gemma-4-12B-it-MTP-GGUF.md inside that folder, matching the format of the existing optimization notes in the project.",
+      "expected_output": "A Markdown file named optimize-Gemma-4-12B-it-MTP-GGUF.md saved in the fixture directory, with sections for the final recommendation, spec-draft-n-max sweep, context-size sweep, q8_0 cache sweep, b/ub sweep, and MTP vs baseline, including Markdown tables for each comparison.",
+      "files": [],
+      "assertions": []
+    }
+  ]
+}
