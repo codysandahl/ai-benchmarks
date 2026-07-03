@@ -175,3 +175,13 @@ According to [Agentic Inference Parameters Website](https://www.glukhov.org/llm-
 
 - **Coding:** `temp=1.2`, `top_p=0.95`, `top_k=65`, `presence_penalty=0.0`
 - **Thinking / general reasoning:** `temp=1.0`, `top_p=0.95`, `top_k=64`, `presence_penalty=0.0`
+
+---
+
+## My Local Setup
+
+These benchmarks were performed on the following system:
+- AMD Strix Halo machine
+- 128GB unified memory, with 96GB dedicated to VRAM
+- AMD Ryzen AI Max+ 395 processor
+- Ubuntu 24.04

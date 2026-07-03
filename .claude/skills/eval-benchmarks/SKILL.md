@@ -27,6 +27,15 @@ and wants:
 - comparisons of speculative-draft count, context size, KV-cache quantization,
   batch/micro-batch sizes, and MTP vs non-MTP baseline.
 
+## Qwen benchmarking note
+
+For Qwen models, invoke `run-benchmarks.sh` with the `--qwen` flag. That flag
+uses Qwen-specific default llama.cpp args:
+
+```text
+--temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.00 --presence-penalty 1.5 --repeat-penalty 1.0 -b 4096 -ub 1024 -fa on -np 1
+```
+
 ## Workflow
 
 1. **Identify the input directory.**

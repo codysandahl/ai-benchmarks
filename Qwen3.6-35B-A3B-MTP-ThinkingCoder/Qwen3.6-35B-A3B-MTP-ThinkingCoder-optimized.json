@@ -1,0 +1,174 @@
+{
+  "models": [
+    {
+      "config": {
+        "measurement_runs": 3,
+        "memory_tracking": true,
+        "warmup_runs": 0
+      },
+      "model": "Qwen3.6-35B-A3B-MTP-ThinkingCoder",
+      "results": [
+        {
+          "backend": "rocm",
+          "backend_args": "--temp 0.6 --top-p 0.95 --top-k 20 --min-p 0.00 --presence-penalty 0 --repeat-penalty 1.0 -b 4096 -ub 1024 -fa on -np 1 --spec-draft-n-max 6",
+          "ctx_size": 65536,
+          "recipe": "llamacpp",
+          "scenarios": [
+            {
+              "category": "chat",
+              "duration_ms": {
+                "max": 715.304907,
+                "mean": 668.760326,
+                "min": 631.183591,
+                "p50": 659.79248,
+                "p95": 709.7536643
+              },
+              "failed_runs": 0,
+              "input_tokens": 29,
+              "memory_peak_gb": 11.7,
+              "name": "chat-short",
+              "output_tokens": 20,
+              "tps": {
+                "max": 70.20499859590002,
+                "mean": 59.21564215777687,
+                "min": 49.49392462075281,
+                "p50": 57.94800325667779,
+                "p95": 68.9792990619778
+              },
+              "ttft_ms": {
+                "max": 327.643,
+                "mean": 306.16866666666664,
+                "min": 292.303,
+                "p50": 298.56,
+                "p95": 324.7347
+              },
+              "vram_peak_gb": 23.198001861572266
+            },
+            {
+              "category": "chat",
+              "duration_ms": {
+                "max": 5293.630071,
+                "mean": 5049.606392333333,
+                "min": 4847.313,
+                "p50": 5007.876106,
+                "p95": 5265.054674499999
+              },
+              "failed_runs": 0,
+              "input_tokens": 46,
+              "memory_peak_gb": 11.8,
+              "name": "chat-long-output",
+              "output_tokens": 256,
+              "tps": {
+                "max": 59.186892322858945,
+                "mean": 55.216369058928926,
+                "min": 51.7078225250182,
+                "p50": 54.75439232890964,
+                "p95": 58.743642323464016
+              },
+              "ttft_ms": {
+                "max": 505.635,
+                "mean": 384.88633333333337,
+                "min": 318.883,
+                "p50": 330.141,
+                "p95": 488.0856
+              },
+              "vram_peak_gb": 23.28058624267578
+            },
+            {
+              "category": "coding",
+              "duration_ms": {
+                "max": 1284.064108,
+                "mean": 1217.7575393333334,
+                "min": 1166.860611,
+                "p50": 1202.347899,
+                "p95": 1275.8924871
+              },
+              "failed_runs": 0,
+              "input_tokens": 36,
+              "memory_peak_gb": 11.7,
+              "name": "code-short",
+              "output_tokens": 60,
+              "tps": {
+                "max": 74.97122979056786,
+                "mean": 70.20017506188248,
+                "min": 62.56699882791155,
+                "p50": 73.06229656716799,
+                "p95": 74.78033646822787
+              },
+              "ttft_ms": {
+                "max": 363.534,
+                "mean": 338.9323333333333,
+                "min": 307.198,
+                "p50": 346.065,
+                "p95": 361.7871
+              },
+              "vram_peak_gb": 23.076519012451172
+            },
+            {
+              "category": "coding",
+              "duration_ms": {
+                "max": 3046.238565,
+                "mean": 2706.5657933333337,
+                "min": 2533.222637,
+                "p50": 2540.236178,
+                "p95": 2995.6383263
+              },
+              "failed_runs": 0,
+              "input_tokens": 183,
+              "memory_peak_gb": 12.6,
+              "name": "code-explain",
+              "output_tokens": 128,
+              "tps": {
+                "max": 63.9603765467293,
+                "mean": 60.1126556192929,
+                "min": 52.65281760446957,
+                "p50": 63.72477270667985,
+                "p95": 63.936816162724355
+              },
+              "ttft_ms": {
+                "max": 602.968,
+                "mean": 544.3253333333333,
+                "min": 513.559,
+                "p50": 516.449,
+                "p95": 594.3160999999999
+              },
+              "vram_peak_gb": 23.06597137451172
+            },
+            {
+              "category": "coding",
+              "duration_ms": {
+                "max": 3803.996239,
+                "mean": 3143.977458,
+                "min": 2802.780358,
+                "p50": 2825.155777,
+                "p95": 3706.1121928000002
+              },
+              "failed_runs": 0,
+              "input_tokens": 345,
+              "memory_peak_gb": 12.6,
+              "name": "code-debug",
+              "output_tokens": 100,
+              "tps": {
+                "max": 49.804740514811684,
+                "mean": 44.25253681201375,
+                "min": 34.1261753907959,
+                "p50": 48.82669453043368,
+                "p95": 49.70693591637388
+              },
+              "ttft_ms": {
+                "max": 859.84,
+                "mean": 799.8083333333334,
+                "min": 762.766,
+                "p50": 776.819,
+                "p95": 851.5379
+              },
+              "vram_peak_gb": 22.758163452148438
+            }
+          ]
+        }
+      ],
+      "timestamp": "2026-07-03T10:54:34Z"
+    }
+  ],
+  "timestamp": "2026-07-03T10:54:34Z"
+}
