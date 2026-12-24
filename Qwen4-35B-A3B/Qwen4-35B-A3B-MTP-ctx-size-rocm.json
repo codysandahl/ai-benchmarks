@@ -1,0 +1,707 @@
+{
+  "hardware": {
+    "backends": {
+      "llamacpp/rocm": "b12973"
+    },
+    "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "gpu": [
+      {
+        "integrated": true,
+        "name": "AMD Radeon Graphics (gfx1151)",
+        "type": "amd",
+        "vram_gb": 96.0
+      }
+    ],
+    "lemonade_version": "2026.50.7",
+    "os": "linux",
+    "ram_gb": 30.98
+  },
+  "models": [
+    {
+      "checkpoints": {
+        "main": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+        "mmproj": "unsloth/Qwen4-35B-A3B-GGUF:mmproj-BF16.gguf"
+      },
+      "config": {
+        "measurement_runs": 3,
+        "memory_tracking": true,
+        "warmup_runs": 0
+      },
+      "metrics_version": 2,
+      "model": "Qwen4-35B-A3B-MTP",
+      "results": [
+        {
+          "backend": "rocm",
+          "backend_args": "",
+          "ctx_size": 65536,
+          "recipe": "llamacpp",
+          "scenarios": [
+            {
+              "category": "chat",
+              "duration_ms": {
+                "max": 652.108705,
+                "mean": 641.517716,
+                "min": 627.875359,
+                "p50": 644.569084,
+                "p95": 651.3547429
+              },
+              "failed_runs": 0,
+              "input_tokens": 41,
+              "memory_peak_gb": 17.9,
+              "name": "chat-short",
+              "output_tokens": 20,
+              "pp_tps": {
+                "max": 128.10858608740756,
+                "mean": 122.81698353143689,
+                "method": "backend",
+                "min": 118.738017596395,
+                "p50": 121.6043469105081,
+                "p95": 127.45816216971761,
+                "samples": 3
+              },
+              "tps": {
+                "max": 62.721588770854936,
+                "mean": 62.587421194801095,
+                "method": "backend",
+                "min": 62.32757404679816,
+                "p50": 62.71310076675018,
+                "p95": 62.720739970444455,
+                "samples": 3
+              },
+              "ttft_ms": {
+                "max": 345.298,
+                "mean": 334.166,
+                "method": "backend_prefill",
+                "min": 320.041,
+                "p50": 337.159,
+                "p95": 344.4841,
+                "samples": 3
+              },
+              "vram_peak_gb": 26.56258773803711
+            },
+            {
+              "category": "chat",
+              "duration_ms": {
+                "max": 4775.807312,
+                "mean": 4684.5703490000005,
+                "min": 4616.172772,
+                "p50": 4661.730963,
+                "p95": 4764.399677099999
+              },
+              "failed_runs": 0,
+              "input_tokens": 58,
+              "memory_peak_gb": 17.9,
+              "name": "chat-long-output",
+              "output_tokens": 256,
+              "pp_tps": {
+                "max": 166.16387769192644,
+                "mean": 155.71707452207875,
+                "method": "backend",
+                "min": 144.09150307312396,
+                "p50": 156.8958428011859,
+                "p95": 165.23707420285237,
+                "samples": 3
+              },
+              "tps": {
+                "max": 59.801571350779135,
+                "mean": 59.20023898147675,
+                "method": "backend",
+                "min": 58.34001383687858,
+                "p50": 59.459131756772514,
+                "p95": 59.76732739137847,
+                "samples": 3
+              },
+              "ttft_ms": {
+                "max": 402.522,
+                "mean": 373.749,
+                "method": "backend_prefill",
+                "min": 349.053,
+                "p50": 369.672,
+                "p95": 399.237,
+                "samples": 3
+              },
+              "vram_peak_gb": 26.501529693603516
+            },
+            {
+              "category": "coding",
+              "duration_ms": {
+                "max": 1381.98755,
+                "mean": 1358.9014063333334,
+                "min": 1344.632875,
+                "p50": 1350.083794,
+                "p95": 1378.7971744000001
+              },
+              "failed_runs": 0,
+              "input_tokens": 48,
+              "memory_peak_gb": 17.9,
+              "name": "code-short",
+              "output_tokens": 60,
+              "pp_tps": {
+                "max": 141.6347005016229,
+                "mean": 138.4986100712612,
+                "method": "backend",
+                "min": 135.9126534680379,
+                "p50": 137.94847624412282,
+                "p95": 141.26607807587288,
+                "samples": 3
+              },
+              "tps": {
+                "max": 59.38284117706856,
+                "mean": 58.48405862693232,
+                "method": "backend",
+                "min": 57.257649719049326,
+                "p50": 58.811684984679054,
+                "p95": 59.32572555782961,
+                "samples": 3
+              },
+              "ttft_ms": {
+                "max": 353.168,
+                "mean": 346.6746666666666,
+                "method": "backend_prefill",
+                "min": 338.9,
+                "p50": 347.956,
+                "p95": 352.6468,
+                "samples": 3
+              },
+              "vram_peak_gb": 26.501529693603516
+            },
+            {
+              "category": "coding",
+              "duration_ms": {
+                "max": 2815.552536,
+                "mean": 2803.976490333333,
+                "min": 2783.159818,
+                "p50": 2813.217117,
+                "p95": 2815.3189941
+              },
+              "failed_runs": 0,
+              "input_tokens": 195,
+              "memory_peak_gb": 18.1,
+              "name": "code-explain",
+              "output_tokens": 128,
+              "pp_tps": {
+                "max": 445.3315550521152,
+                "mean": 440.10213423560714,
+                "method": "backend",
+                "min": 430.0487168007904,
+                "p50": 444.926130853916,
+                "p95": 445.2910126322953,
+                "samples": 3
+              },
+              "tps": {
+                "max": 54.251270526309945,
+                "mean": 53.892602584997185,
+                "method": "backend",
+                "min": 53.50360117151822,
+                "p50": 53.9229360571634,
+                "p95": 54.218437079395294,
+                "samples": 3
+              },
+              "ttft_ms": {
+                "max": 453.437,
+                "mean": 443.19599999999997,
+                "method": "backend_prefill",
+                "min": 437.876,
+                "p50": 438.275,
+                "p95": 451.9208,
+                "samples": 3
+              },
+              "vram_peak_gb": 26.530818939208984
+            },
+            {
+              "category": "coding",
+              "duration_ms": {
+                "max": 2143.292662,
+                "mean": 2105.341811333333,
+                "min": 2070.812681,
+                "p50": 2101.920091,
+                "p95": 2139.1554048999997
+              },
+              "failed_runs": 0,
+              "input_tokens": 358,
+              "memory_peak_gb": 18.1,
+              "name": "code-debug",
+              "output_tokens": 100,
+              "pp_tps": {
+                "max": 551.22292964209,
+                "mean": 548.9965671159383,
+                "method": "backend",
+                "min": 544.7567919607288,
+                "p50": 551.0099797449963,
+                "p95": 551.2016346523806,
+                "samples": 3
+              },
+              "tps": {
+                "max": 69.86418825223089,
+                "mean": 68.36241983910806,
+                "method": "backend",
+                "min": 66.4675326244806,
+                "p50": 68.75553864061273,
+                "p95": 69.75332329106907,
+                "samples": 3
+              },
+              "ttft_ms": {
+                "max": 657.174,
+                "mean": 652.1183333333333,
+                "method": "backend_prefill",
+                "min": 649.465,
+                "p50": 649.716,
+                "p95": 656.4282,
+                "samples": 3
+              },
+              "vram_peak_gb": 26.473499298095703
+            }
+          ]
+        },
+        {
+          "backend": "rocm",
+          "backend_args": "",
+          "ctx_size": 131072,
+          "recipe": "llamacpp",
+          "scenarios": [
+            {
+              "category": "chat",
+              "duration_ms": {
+                "max": 673.036413,
+                "mean": 643.987049,
+                "min": 624.173589,
+                "p50": 634.751145,
+                "p95": 669.2078862
+              },
+              "failed_runs": 0,
+              "input_tokens": 41,
+              "memory_peak_gb": 18.1,
+              "name": "chat-short",
+              "output_tokens": 20,
+              "pp_tps": {
+                "max": 127.82381513558677,
+                "mean": 125.91968590293435,
+                "method": "backend",
+                "min": 124.93981557664294,
+                "p50": 124.9954269965733,
+                "p95": 127.54097632168542,
+                "samples": 3
+              },
+              "tps": {
+                "max": 63.47042946096903,
+                "mean": 60.63401748897559,
+                "method": "backend",
+                "min": 55.678960971978825,
+                "p50": 62.75266203397891,
+                "p95": 63.39865271827002,
+                "samples": 3
+              },
+              "ttft_ms": {
+                "max": 328.158,
+                "mean": 325.64133333333336,
+                "method": "backend_prefill",
+                "min": 320.754,
+                "p50": 328.012,
+                "p95": 328.14340000000004,
+                "samples": 3
+              },
+              "vram_peak_gb": 28.401687622070313
+            },
+            {
+              "category": "chat",
+              "duration_ms": {
+                "max": 4766.28056,
+                "mean": 4740.128740333334,
+                "min": 4719.484331,
+                "p50": 4734.62133,
+                "p95": 4763.114637
+              },
+              "failed_runs": 0,
+              "input_tokens": 58,
+              "memory_peak_gb": 18.1,
+              "name": "chat-long-output",
+              "output_tokens": 256,
+              "pp_tps": {
+                "max": 163.2285481102074,
+                "mean": 159.86750342285575,
+                "method": "backend",
+                "min": 154.215124781307,
+                "p50": 162.15883737705286,
+                "p95": 163.12157703689195,
+                "samples": 3
+              },
+              "tps": {
+                "max": 58.473511155484736,
+                "mean": 58.30503039865717,
+                "method": "backend",
+                "min": 58.13164880733233,
+                "p50": 58.30993123315443,
+                "p95": 58.457153163251704,
+                "samples": 3
+              },
+              "ttft_ms": {
+                "max": 376.098,
+                "mean": 363.03399999999993,
+                "method": "backend_prefill",
+                "min": 355.33,
+                "p50": 357.674,
+                "p95": 374.2556,
+                "samples": 3
+              },
+              "vram_peak_gb": 28.401294708251953
+            },
+            {
+              "category": "coding",
+              "duration_ms": {
+                "max": 1403.461581,
+                "mean": 1355.914402,
+                "min": 1326.872877,
+                "p50": 1337.408748,
+                "p95": 1396.8562977
+              },
+              "failed_runs": 0,
+              "input_tokens": 48,
+              "memory_peak_gb": 18.1,
+              "name": "code-short",
+              "output_tokens": 60,
+              "pp_tps": {
+                "max": 143.76594903497107,
+                "mean": 140.5195361250957,
+                "method": "backend",
+                "min": 138.45341763608096,
+                "p50": 139.33924170423504,
+                "p95": 143.3232783018975,
+                "samples": 3
+              },
+              "tps": {
+                "max": 60.23444470988438,
+                "mean": 58.436108357729665,
+                "method": "backend",
+                "min": 55.30791981289049,
+                "p50": 59.765960550414114,
+                "p95": 60.187596293937354,
+                "samples": 3
+              },
+              "ttft_ms": {
+                "max": 346.687,
+                "mean": 341.682,
+                "method": "backend_prefill",
+                "min": 333.876,
+                "p50": 344.483,
+                "p95": 346.46659999999997,
+                "samples": 3
+              },
+              "vram_peak_gb": 28.401290893554688
+            },
+            {
+              "category": "coding",
+              "duration_ms": {
+                "max": 2843.191607,
+                "mean": 2820.4173360000004,
+                "min": 2803.032426,
+                "p50": 2815.027975,
+                "p95": 2840.3752438
+              },
+              "failed_runs": 0,
+              "input_tokens": 195,
+              "memory_peak_gb": 18.1,
+              "name": "code-explain",
+              "output_tokens": 128,
+              "pp_tps": {
+                "max": 438.1215146871812,
+                "mean": 428.92770492441304,
+                "method": "backend",
+                "min": 416.3437333862837,
+                "p50": 432.3178666997741,
+                "p95": 437.5411498884405,
+                "samples": 3
+              },
+              "tps": {
+                "max": 53.9295535652106,
+                "mean": 53.75956128450078,
+                "method": "backend",
+                "min": 53.55567513043126,
+                "p50": 53.79345515786049,
+                "p95": 53.91594372447559,
+                "samples": 3
+              },
+              "ttft_ms": {
+                "max": 468.363,
+                "mean": 454.834,
+                "method": "backend_prefill",
+                "min": 445.082,
+                "p50": 451.057,
+                "p95": 466.63239999999996,
+                "samples": 3
+              },
+              "vram_peak_gb": 28.430606842041016
+            },
+            {
+              "category": "coding",
+              "duration_ms": {
+                "max": 2103.104557,
+                "mean": 2094.6376600000003,
+                "min": 2081.516141,
+                "p50": 2099.292282,
+                "p95": 2102.7233295
+              },
+              "failed_runs": 0,
+              "input_tokens": 358,
+              "memory_peak_gb": 18.1,
+              "name": "code-debug",
+              "output_tokens": 100,
+              "pp_tps": {
+                "max": 551.4785169849222,
+                "mean": 533.6044718482538,
+                "method": "backend",
+                "min": 521.7206288045165,
+                "p50": 527.6142697553227,
+                "p95": 549.0920922619622,
+                "samples": 3
+              },
+              "tps": {
+                "max": 70.05556326088126,
+                "mean": 69.76128479050871,
+                "method": "backend",
+                "min": 69.33885055796763,
+                "p50": 69.88944055267723,
+                "p95": 70.03895099006085,
+                "samples": 3
+              },
+              "ttft_ms": {
+                "max": 686.191,
+                "mean": 671.2936666666667,
+                "method": "backend_prefill",
+                "min": 649.164,
+                "p50": 678.526,
+                "p95": 685.4245,
+                "samples": 3
+              },
+              "vram_peak_gb": 28.43060302734375
+            }
+          ]
+        },
+        {
+          "backend": "rocm",
+          "backend_args": "",
+          "ctx_size": 262144,
+          "recipe": "llamacpp",
+          "scenarios": [
+            {
+              "category": "chat",
+              "duration_ms": {
+                "max": 676.270513,
+                "mean": 642.3288193333333,
+                "min": 621.447273,
+                "p50": 629.268672,
+                "p95": 671.5703289
+              },
+              "failed_runs": 0,
+              "input_tokens": 41,
+              "memory_peak_gb": 18.2,
+              "name": "chat-short",
+              "output_tokens": 20,
+              "pp_tps": {
+                "max": 130.3068248994095,
+                "mean": 122.34511501610568,
+                "method": "backend",
+                "min": 109.81946750950877,
+                "p50": 126.90905263939877,
+                "p95": 129.96704767340842,
+                "samples": 3
+              },
+              "tps": {
+                "max": 63.51732184226978,
+                "mean": 63.0624219814944,
+                "method": "backend",
+                "min": 62.71413576620171,
+                "p50": 62.95580833601172,
+                "p95": 63.461170491643976,
+                "samples": 3
+              },
+              "ttft_ms": {
+                "max": 373.34,
+                "mean": 337.016,
+                "method": "backend_prefill",
+                "min": 314.642,
+                "p50": 323.066,
+                "p95": 368.3126,
+                "samples": 3
+              },
+              "vram_peak_gb": 32.31897735595703
+            },
+            {
+              "category": "chat",
+              "duration_ms": {
+                "max": 4675.472719,
+                "mean": 4642.001069333333,
+                "min": 4610.957081,
+                "p50": 4639.573408,
+                "p95": 4671.8827879
+              },
+              "failed_runs": 0,
+              "input_tokens": 58,
+              "memory_peak_gb": 18.2,
+              "name": "chat-long-output",
+              "output_tokens": 256,
+              "pp_tps": {
+                "max": 166.81670583024385,
+                "mean": 161.67658197841558,
+                "method": "backend",
+                "min": 156.52028421924715,
+                "p50": 161.69275588575573,
+                "p95": 166.30431083579504,
+                "samples": 3
+              },
+              "tps": {
+                "max": 60.017186097760224,
+                "mean": 59.58722260691027,
+                "method": "backend",
+                "min": 58.97058177369635,
+                "p50": 59.773899949274224,
+                "p95": 59.992857482911624,
+                "samples": 3
+              },
+              "ttft_ms": {
+                "max": 370.559,
+                "mean": 358.9836666666667,
+                "method": "backend_prefill",
+                "min": 347.687,
+                "p50": 358.705,
+                "p95": 369.37360000000007,
+                "samples": 3
+              },
+              "vram_peak_gb": 32.31857681274414
+            },
+            {
+              "category": "coding",
+              "duration_ms": {
+                "max": 1433.288469,
+                "mean": 1381.0123413333333,
+                "min": 1333.217242,
+                "p50": 1376.531313,
+                "p95": 1427.6127534
+              },
+              "failed_runs": 0,
+              "input_tokens": 48,
+              "memory_peak_gb": 18.2,
+              "name": "code-short",
+              "output_tokens": 60,
+              "pp_tps": {
+                "max": 142.27491663579104,
+                "mean": 135.05975306343024,
+                "method": "backend",
+                "min": 125.00065104505754,
+                "p50": 137.9036915094421,
+                "p95": 141.83779412315616,
+                "samples": 3
+              },
+              "tps": {
+                "max": 60.14583836672447,
+                "mean": 57.85933727693447,
+                "method": "backend",
+                "min": 56.4421544448675,
+                "p50": 56.99001901921143,
+                "p95": 59.83025643197317,
+                "samples": 3
+              },
+              "ttft_ms": {
+                "max": 383.998,
+                "mean": 356.48066666666665,
+                "method": "backend_prefill",
+                "min": 337.375,
+                "p50": 348.069,
+                "p95": 380.4051,
+                "samples": 3
+              },
+              "vram_peak_gb": 32.318572998046875
+            },
+            {
+              "category": "coding",
+              "duration_ms": {
+                "max": 2848.917468,
+                "mean": 2813.3174723333336,
+                "min": 2762.155558,
+                "p50": 2828.879391,
+                "p95": 2846.9136602999997
+              },
+              "failed_runs": 0,
+              "input_tokens": 195,
+              "memory_peak_gb": 18.2,
+              "name": "code-explain",
+              "output_tokens": 128,
+              "pp_tps": {
+                "max": 439.05371540763326,
+                "mean": 425.2174147625473,
+                "method": "backend",
+                "min": 410.77018356160926,
+                "p50": 425.8283453183995,
+                "p95": 437.73117839870986,
+                "samples": 3
+              },
+              "tps": {
+                "max": 54.873999359659315,
+                "mean": 54.04892643284009,
+                "method": "backend",
+                "min": 53.60063307834345,
+                "p50": 53.67214686051751,
+                "p95": 54.75381410974513,
+                "samples": 3
+              },
+              "ttft_ms": {
+                "max": 474.718,
+                "mean": 458.9286666666667,
+                "method": "backend_prefill",
+                "min": 444.137,
+                "p50": 457.931,
+                "p95": 473.0393,
+                "samples": 3
+              },
+              "vram_peak_gb": 32.347869873046875
+            },
+            {
+              "category": "coding",
+              "duration_ms": {
+                "max": 2097.561262,
+                "mean": 2078.197471666667,
+                "min": 2048.048705,
+                "p50": 2088.982448,
+                "p95": 2096.7033806000004
+              },
+              "failed_runs": 0,
+              "input_tokens": 358,
+              "memory_peak_gb": 18.3,
+              "name": "code-debug",
+              "output_tokens": 100,
+              "pp_tps": {
+                "max": 560.2924789342549,
+                "mean": 551.424858493645,
+                "method": "backend",
+                "min": 542.4398581171276,
+                "p50": 551.5422384295528,
+                "p95": 559.4174548837847,
+                "samples": 3
+              },
+              "tps": {
+                "max": 70.45395833822597,
+                "mean": 69.47894968599833,
+                "method": "backend",
+                "min": 68.91031218459611,
+                "p50": 69.07257853517294,
+                "p95": 70.31582035792067,
+                "samples": 3
+              },
+              "ttft_ms": {
+                "max": 659.981,
+                "mean": 649.3406666666667,
+                "method": "backend_prefill",
+                "min": 638.952,
+                "p50": 649.089,
+                "p95": 658.8918,
+                "samples": 3
+              },
+              "vram_peak_gb": 32.34786605834961
+            }
+          ]
+        }
+      ],
+      "timestamp": "2026-12-06T16:02:47Z"
+    }
+  ],
+  "timestamp": "2026-12-06T16:02:47Z"
+}

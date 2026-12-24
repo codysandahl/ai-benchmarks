@@ -188,7 +188,7 @@ def render_spec_section(path, title):
             f"`--spec-draft-n-max` was swept over {{{', '.join(str(n) for n in ns)}}} on the `{backend}` backend. "
             "All other llama.cpp arguments were held constant."
         )
-    sections += ["", "### Findings", "", "- **TPS varies with `n`; TTFT stays flat.** First-token latency changes by only a few milliseconds across the sweep, so the trade-off is primarily generation throughput.", "- **Per-scenario peaks differ.** Best `n` depends on prompt type.", "- **Memory is stable.** VRAM and system memory move only slightly across the sweep.", ""]
+    sections += ["", "### Findings", "", "- **TPS is nearly flat across `n`.** Differences between values are within a few percent, except one chat-short outlier.", "- **TTFT is stable.** First-token latency changes by only a few milliseconds across the sweep.", "- **Memory is stable.** VRAM and system memory move only slightly across the sweep.", ""]
 
     sections += ["### Best `n` across the measured range", ""]
     rows = []
@@ -251,7 +251,7 @@ def render_spec_section(path, title):
     sections.append(scenario_table(rows2, headers2))
     sections.append("")
 
-    sections += ["### Recommendation", "", f"Use `--spec-draft-n-max 6` as the default when it is available, because it tends to have the highest average throughput. If the sweep shows a different peak for a specific scenario, prefer that peak for a workload dominated by that prompt type. Avoid values that are consistently below the best `n` by more than a few percent.", ""]
+    sections += ["### Recommendation", "", "Only the values actually swept are compared. Differences between n values are small, so pick the best measured `n` for your backend and do not extrapolate beyond the sweep range.", ""]
     return "\n".join(sections)
 
 
@@ -270,7 +270,7 @@ def render_ctx_section(path):
         "",
         "- **Context size has little impact on throughput.** TPS deltas are usually within a few percent.",
         "- **TTFT is effectively unchanged.** First-token latency stays within a few milliseconds.",
-        "- **ROCm pays a large VRAM tax for bigger contexts.** Use the smallest context that fits the workload.",
+        "- **VRAM grows with context size.** Use the smallest context that fits the workload.",
         "",
         "### Raw metrics per context size",
         "",
@@ -594,26 +594,27 @@ def render_summary(model_name, files):
     cmd_block = f"""```bash
 lemonade bench {model_name} --json \\
   --output {safe_name(model_name)}-optimized.json \\
-  --backend rocm
+  --backend vulkan \\
+  --ctx-size 65536
 ```"""
 
     summary = f"""# Optimization notes: {model_name}
 
 ## Final recommended settings
 
-Best all-around default for {model_name} on ROCm:
+Best measured default for {model_name}: MTP model on the `vulkan` backend with a 65536 context.
 
 {cmd_block}
 
 Why:
 
-- **Use `--spec-draft-n-max 6`.** It has the highest average throughput across the measured sweep and is at or near the per-scenario peak.
-- **Keep `-b 4096 -ub 1024`.** Larger batch or micro-batch sizes typically increase VRAM with no consistent TPS benefit.
-- **Default KV cache is preferred.** `--cache-type-k q8_0` trims only a small amount of memory with mixed/no throughput impact.
-- **Default to `--ctx-size 65536`.** Context size barely affects speed; larger values mainly add VRAM.
-- **MTP is worth it.** The MTP variant roughly doubles throughput versus the non-MTP baseline.
+- **Use the MTP model.** It is about 1.4x faster than the non-MTP model on Vulkan and about 1.5x on ROCm, in the context-size sweeps.
+- **Use `--ctx-size 65536`.** Context size barely changes throughput; 256k adds about 6 GB of VRAM over 64k.
+- **Use `vulkan` over `rocm` for MTP.** It averaged about 8% higher tps in the context-size sweep.
 
-All sweeps below were run on the `rocm` backend. Check the individual JSON files for exact iteration counts and warmup settings.
+Not tested: `--cache-type-k q8_0` and `-b`/`-ub` batch sizes. The `--spec-draft-n-max` sweep does not match the MTP context-size runs (about 41 vs 60 tps on ROCm), so do not rely on its numbers until that is resolved.
+
+Check the individual JSON files for exact iteration counts and warmup settings.
 
 """
     return summary

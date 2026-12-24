@@ -1,0 +1,96 @@
+================================================================================
+BENCHMARK ANALYSIS: MTP vs Non-MTP
+================================================================================
+
+BASELINE (Non-MTP) MEAN TPS: 61.76
+Best MTP configuration mean TPS: 65.02
+Improvement: 5.3%
+
+
+1. Agents-A1-MTP | --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.00 --presence-p... | ctx=65536 (run 7)
+Mean TPS: 65.02
+  chat-long-output: MTP=58.31, Baseline=62.35, Delta=-4.04 (-6.5%)
+  chat-short: MTP=71.14, Baseline=61.37, Delta=9.76 (15.9%)
+  code-debug: MTP=65.88, Baseline=62.08, Delta=3.80 (6.1%)
+  code-explain: MTP=58.08, Baseline=61.34, Delta=-3.26 (-5.3%)
+  code-short: MTP=71.68, Baseline=61.66, Delta=10.02 (16.3%)
+
+2. Agents-A1-MTP | --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.00 --presence-p... | ctx=131072 (run 2)
+Mean TPS: 61.85
+  chat-long-output: MTP=56.33, Baseline=62.35, Delta=-6.02 (-9.7%)
+  chat-short: MTP=68.76, Baseline=61.37, Delta=7.39 (12.0%)
+  code-debug: MTP=60.20, Baseline=62.08, Delta=-1.88 (-3.0%)
+  code-explain: MTP=55.65, Baseline=61.34, Delta=-5.69 (-9.3%)
+  code-short: MTP=68.31, Baseline=61.66, Delta=6.65 (10.8%)
+
+3. Agents-A1-MTP | --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.00 --presence-p... | ctx=65536 (run 4)
+Mean TPS: 61.37
+  chat-long-output: MTP=53.90, Baseline=62.35, Delta=-8.45 (-13.5%)
+  chat-short: MTP=70.26, Baseline=61.37, Delta=8.89 (14.5%)
+  code-debug: MTP=57.95, Baseline=62.08, Delta=-4.13 (-6.7%)
+  code-explain: MTP=62.02, Baseline=61.34, Delta=0.68 (1.1%)
+  code-short: MTP=62.69, Baseline=61.66, Delta=1.04 (1.7%)
+
+4. Agents-A1-MTP | --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.00 --presence-p... | ctx=65536 (run 6)
+Mean TPS: 60.24
+  chat-long-output: MTP=57.44, Baseline=62.35, Delta=-4.91 (-7.9%)
+  chat-short: MTP=63.90, Baseline=61.37, Delta=2.53 (4.1%)
+  code-debug: MTP=62.12, Baseline=62.08, Delta=0.04 (0.1%)
+  code-explain: MTP=56.33, Baseline=61.34, Delta=-5.01 (-8.2%)
+  code-short: MTP=61.41, Baseline=61.66, Delta=-0.25 (-0.4%)
+
+5. Agents-A1-MTP | --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.00 --presence-p... | ctx=65536 (run 5)
+Mean TPS: 59.67
+  chat-long-output: MTP=56.37, Baseline=62.35, Delta=-5.98 (-9.6%)
+  chat-short: MTP=58.83, Baseline=61.37, Delta=-2.54 (-4.1%)
+  code-debug: MTP=60.63, Baseline=62.08, Delta=-1.45 (-2.3%)
+  code-explain: MTP=56.79, Baseline=61.34, Delta=-4.55 (-7.4%)
+  code-short: MTP=65.72, Baseline=61.66, Delta=4.06 (6.6%)
+
+6. Agents-A1-MTP | --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.00 --presence-p... | ctx=65536 (run 8)
+Mean TPS: 59.24
+  chat-long-output: MTP=56.36, Baseline=62.35, Delta=-5.99 (-9.6%)
+  chat-short: MTP=55.75, Baseline=61.37, Delta=-5.63 (-9.2%)
+  code-debug: MTP=64.73, Baseline=62.08, Delta=2.65 (4.3%)
+  code-explain: MTP=57.68, Baseline=61.34, Delta=-3.66 (-6.0%)
+  code-short: MTP=61.70, Baseline=61.66, Delta=0.04 (0.1%)
+
+7. Agents-A1-MTP | --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.00 --presence-p... | ctx=65536 (run 3)
+Mean TPS: 58.49
+  chat-long-output: MTP=55.51, Baseline=62.35, Delta=-6.84 (-11.0%)
+  chat-short: MTP=64.90, Baseline=61.37, Delta=3.53 (5.8%)
+  code-debug: MTP=56.46, Baseline=62.08, Delta=-5.62 (-9.1%)
+  code-explain: MTP=54.09, Baseline=61.34, Delta=-7.25 (-11.8%)
+  code-short: MTP=61.47, Baseline=61.66, Delta=-0.19 (-0.3%)
+
+8. Agents-A1-MTP | --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.00 --presence-p... | ctx=262144 (run 3)
+Mean TPS: 57.20
+  chat-long-output: MTP=52.37, Baseline=62.35, Delta=-9.98 (-16.0%)
+  chat-short: MTP=64.27, Baseline=61.37, Delta=2.90 (4.7%)
+  code-debug: MTP=55.42, Baseline=62.08, Delta=-6.66 (-10.7%)
+  code-explain: MTP=53.89, Baseline=61.34, Delta=-7.45 (-12.1%)
+  code-short: MTP=60.04, Baseline=61.66, Delta=-1.62 (-2.6%)
+
+9. Agents-A1-MTP | --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.00 --presence-p... | ctx=65536 (run 1)
+Mean TPS: 50.66
+  chat-long-output: MTP=52.59, Baseline=62.35, Delta=-9.76 (-15.6%)
+  chat-short: MTP=47.61, Baseline=61.37, Delta=-13.76 (-22.4%)
+  code-debug: MTP=51.66, Baseline=62.08, Delta=-10.42 (-16.8%)
+  code-explain: MTP=51.85, Baseline=61.34, Delta=-9.49 (-15.5%)
+  code-short: MTP=49.58, Baseline=61.66, Delta=-12.08 (-19.6%)
+
+10. Agents-A1-MTP | --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.00 --presence-p... | ctx=65536 (run 2)
+Mean TPS: 50.54
+  chat-long-output: MTP=51.98, Baseline=62.35, Delta=-10.37 (-16.6%)
+  chat-short: MTP=51.26, Baseline=61.37, Delta=-10.12 (-16.5%)
+  code-debug: MTP=54.15, Baseline=62.08, Delta=-7.93 (-12.8%)
+  code-explain: MTP=43.72, Baseline=61.34, Delta=-17.62 (-28.7%)
+  code-short: MTP=51.60, Baseline=61.66, Delta=-10.06 (-16.3%)
+
+11. Agents-A1-MTP | ... | ctx=65536
+Mean TPS: 50.25
+  chat-long-output: MTP=53.68, Baseline=62.35, Delta=-8.67 (-13.9%)
+  chat-short: MTP=53.28, Baseline=61.37, Delta=-8.09 (-13.2%)
+  code-debug: MTP=49.46, Baseline=62.08, Delta=-12.62 (-20.3%)
+  code-explain: MTP=50.08, Baseline=61.34, Delta=-11.26 (-18.4%)
+  code-short: MTP=44.74, Baseline=61.66, Delta=-16.92 (-27.4%)
